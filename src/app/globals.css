@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --bg-page: #f4f7fb;
+  --fg-page: #0f172a;
+  --ledger-line: rgba(15, 35, 66, 0.045);
+}
+
+.dark {
+  --bg-page: #070c17;
+  --fg-page: #e2e8f0;
+  --ledger-line: rgba(148, 163, 184, 0.06);
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--fg-page);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Fondo temático de hoja contable / cuadrícula financiera de baja opacidad */
+.bg-ledger-grid {
+  background-image:
+    linear-gradient(to right, var(--ledger-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ledger-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
